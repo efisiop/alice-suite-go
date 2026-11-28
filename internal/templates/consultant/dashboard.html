@@ -2,6 +2,23 @@
 
 {{define "head"}}
 <style>
+.reader-arrival-notice {
+    position: fixed;
+    top: 5rem;
+    right: 1.25rem;
+    z-index: 1100;
+    width: min(24rem, calc(100vw - 2.5rem));
+    padding: 1.1rem 2.8rem 1.1rem 1.2rem;
+    background: #fffdf7;
+    color: #263f2a;
+    border: 2px solid #2d7a36;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(30, 55, 30, 0.2);
+}
+.reader-arrival-notice[hidden] { display: none; }
+.reader-arrival-notice strong { display: block; margin-bottom: 0.3rem; font-size: 1.1rem; }
+.reader-arrival-notice a { color: #1f632b; font-weight: 700; }
+.reader-arrival-notice button { position: absolute; top: 0.5rem; right: 0.6rem; border: 0; background: transparent; font-size: 1.4rem; }
 /* Dashboard page */
 .consultant-dashboard-title {
     font-size: 1.6rem;
@@ -468,6 +485,11 @@ window.isConsultantDashboard = true;
 {{end}}
 
 {{define "content"}}
+<aside id="reader-arrival-notice" class="reader-arrival-notice" hidden role="status" aria-live="polite">
+    <button type="button" aria-label="Dismiss reader arrival" onclick="document.getElementById('reader-arrival-notice').hidden = true">&times;</button>
+    <strong id="reader-arrival-title">Reader arrived</strong>
+    <a id="reader-arrival-link" href="/consultant/readers">View reader profile</a>
+</aside>
 <h1 class="consultant-dashboard-title">Dashboard</h1>
 
 <div class="row g-3 mb-4">
@@ -892,6 +914,11 @@ function connectConsultantSSE(token) {
             // This makes the reader window appear in real-time
             const userId = loginData.user_id || loginData.userId || loginData.id;
             if (userId) {
+                const notice = document.getElementById('reader-arrival-notice');
+                const name = [loginData.first_name || loginData.firstName, loginData.last_name || loginData.lastName].filter(Boolean).join(' ').trim();
+                document.getElementById('reader-arrival-title').textContent = name ? `${name} has arrived` : 'A reader has arrived';
+                document.getElementById('reader-arrival-link').href = '/consultant/readers/' + encodeURIComponent(userId);
+                notice.hidden = false;
                 const loginActivity = {
                     id: 'login-' + Date.now(),
                     user_id: userId,

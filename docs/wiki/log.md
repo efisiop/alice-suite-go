@@ -1746,3 +1746,17 @@ Use this header format for every new entry:
 - Why: Retain immediate visual clarity while making the Reader experience feel lighter and less imposing.
 - Files touched: `internal/templates/reader/tutorial.html`, `internal/templates/reader/interaction.html`, `docs/wiki/index.md`, `docs/wiki/log.md`.
 - Verification: focused `go test ./internal/handlers -run '^TestReaderWelcomeMessagesCoverFirstVisitAndReturningLogin$'`, `go build ./cmd/server`, and `git diff --check` passed; local server rebuilt and restarted on port 8080.
+
+## [2026-11-27] feature | Personalize returning reader greeting
+
+- What changed: The Reader login passes the account's first name to the one-time welcome card; the card greets the reader by name and falls back to “Welcome back” when no name is available.
+- Why: Make the return to the book feel personal.
+- Files touched: `internal/templates/reader/login.html`, `internal/templates/reader/interaction.html`, `docs/wiki/index.md`, `docs/wiki/log.md`.
+- Verification: `go build ./cmd/server` and `git diff --check`.
+
+## [2026-11-28] feature | Notify consultant when reader arrives
+
+- What changed: Consultant dashboard displays a dismissible arrival notice from the existing live login event, with a link to that reader's profile.
+- Why: Let the consultant open the arriving reader directly on each login.
+- Files touched: `internal/templates/consultant/dashboard.html`, `docs/wiki/index.md`, `docs/wiki/log.md`.
+- Verification: `go build ./cmd/server` and `git diff --check`.

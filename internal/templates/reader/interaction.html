@@ -3670,14 +3670,18 @@ function dismissReaderWelcomeBack() {
 }
 
 function showReaderWelcomeBackAfterLogin() {
+    let firstName = '';
     try {
         if (sessionStorage.getItem('alice_reader_welcome_back_pending') !== 'true') return;
         sessionStorage.removeItem('alice_reader_welcome_back_pending');
+        firstName = (sessionStorage.getItem('alice_reader_welcome_name') || '').trim();
+        sessionStorage.removeItem('alice_reader_welcome_name');
     } catch (_) {
         return;
     }
     const message = document.getElementById('reader-welcome-back');
     if (!message) return;
+    document.getElementById('reader-welcome-back-title').textContent = firstName ? `Hi ${firstName}! Welcome back.` : 'Welcome back';
     message.hidden = false;
     window.setTimeout(dismissReaderWelcomeBack, 7000);
 }
